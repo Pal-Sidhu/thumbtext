@@ -1,0 +1,13 @@
+[versions]
+# AGP 9.2 needs Gradle 9.4.1+ (see gradle/wrapper/gradle-wrapper.properties) and JDK 17.
+agp = "9.2.0"
+junit = "4.13.2"
+# org.json is only used so the unit tests can run on a plain JVM.
+orgJson = "20240303"
+
+[libraries]
+junit = { module = "junit:junit", version.ref = "junit" }
+org-json = { module = "org.json:json", version.ref = "orgJson" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }

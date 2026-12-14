@@ -1,0 +1,96 @@
+name: Release
+
+# Builds a signed release APK when you push a tag that starts with "v" (for example v0.1.0)
+# and attaches it to a GitHub Release.
+#
+# The signing key is NEVER in the repo. It lives only in GitHub secrets:
+#   SIGNING_KEYSTORE_BASE64   the .jks file, converted to base64 (single line)
+#   SIGNING_STORE_PASSWORD    the keystore password
+#   SIGNING_KEY_ALIAS         the key alias
+#   SIGNING_KEY_PASSWORD      the key password
+# See the README ("Making a signed release") for the exact steps.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: gradle/actions/wrapper-validation@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check the signing secrets exist
+        env:
+          KS: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SP: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KA: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KP: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          missing=""
+          [ -n "$KS" ] || missing="$missing SIGNING_KEYSTORE_BASE64"
+          [ -n "$SP" ] || missing="$missing SIGNING_STORE_PASSWORD"
+          [ -n "$KA" ] || missing="$missing SIGNING_KEY_ALIAS"
+          [ -n "$KP" ] || missing="$missing SIGNING_KEY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing GitHub secrets:$missing. See the README section 'Making a signed release'."
+            exit 1
+          fi
+
+      - name: Run unit tests
+        run: sh ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Decode the keystore
+        env:
+          KS: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KS" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: sh ./gradlew --no-daemon assembleRelease
+
+      - name: Check the APK is signed
+        run: |
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
+          echo "APK=$APK" >> "$GITHUB_ENV"
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --verbose "$APK"
+
+      - name: Name the APK and write its checksum
+        run: |
+          mkdir -p dist
+          NAME="thumbtext-${GITHUB_REF_NAME}.apk"
+          cp "$APK" "dist/$NAME"
+          (cd dist && sha256sum "$NAME" > "$NAME.sha256")
+          cat "dist/$NAME.sha256"
+
+      - name: Remove the keystore from the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes

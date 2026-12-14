@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Thumbtext</string>
+
+    <!-- Main screen -->
+    <string name="label_listen">Listen and send texts</string>
+    <string name="section_connection">Connection</string>
+    <string name="label_server">ntfy server (https only)</string>
+    <string name="label_topic">Topic name (works like a password)</string>
+    <string name="label_token">Access token (optional)</string>
+    <string name="button_generate">Make a random topic</string>
+    <string name="button_copy_url">Copy topic address</string>
+    <string name="button_save">Save</string>
+    <string name="section_permissions">Permissions and battery</string>
+    <string name="button_permission">Allow sending texts</string>
+    <string name="button_battery">Battery settings</string>
+    <string name="section_test">Send a test text</string>
+    <string name="hint_test_number">Your own mobile, e.g. 0412 345 678</string>
+    <string name="button_test">Send test text</string>
+    <string name="section_log">Last 20 sends</string>
+    <string name="log_empty">Nothing yet.</string>
+
+    <string name="permission_ok">Sending texts: allowed</string>
+    <string name="permission_missing">Sending texts: not allowed yet</string>
+    <string name="battery_ok">Battery: not restricted</string>
+    <string name="battery_restricted">Battery: restricted. Android may stop the app in the background. Tap below, find this app and choose Don\'t optimise.</string>
+
+    <!-- Status line (also shown in the notification) -->
+    <string name="status_prefix">Status: %1$s</string>
+    <string name="status_off">Off</string>
+    <string name="status_starting">Starting…</string>
+    <string name="status_not_set_up">Not set up</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_listening">Listening</string>
+    <string name="status_reconnecting">Connection closed, reconnecting…</string>
+    <string name="status_server_refused">Server said %1$d. Check the topic and token.</string>
+    <string name="status_offline">Offline, retrying…</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_could_not_start">Android would not start the listener. Open the app and switch it on.</string>
+
+    <string name="notification_title">Thumbtext is running</string>
+    <string name="channel_name">Listener status</string>
+
+    <!-- Messages -->
+    <string name="toast_saved">Saved</string>
+    <string name="toast_bad_server">The server must be a full https:// address.</string>
+    <string name="toast_bad_topic">The topic needs 16 to 64 characters: letters, numbers, - or _.</string>
+    <string name="toast_bad_token">An ntfy access token starts with tk_</string>
+    <string name="toast_need_topic">Enter a valid server and topic first.</string>
+    <string name="toast_copied">Address copied</string>
+    <string name="toast_sms_denied_hint">Texts are still not allowed. If no prompt appeared, open Settings, then Apps, this app, the three dots menu, and choose Allow restricted settings.</string>
+    <string name="toast_test_queued">Handed to the phone\'s text system. Check the log below.</string>
+    <string name="toast_test_skipped">Not sent: %1$s</string>
+    <string name="toast_test_failed">Failed: %1$s</string>
+    <string name="confirm_new_topic">This replaces your current topic. Anything that posts to the old topic (Make, Zapier) must be changed too. Continue?</string>
+    <string name="test_sms_text">Test text from Thumbtext. If you can read this, sending works.</string>
+
+    <!-- Log lines -->
+    <string name="log_status_sending">Sending…</string>
+    <string name="log_status_sent">Sent</string>
+    <string name="log_status_failed">Failed: %1$s</string>
+    <string name="log_status_skipped">Skipped: %1$s</string>
+</resources>
