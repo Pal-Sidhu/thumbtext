@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Green tile, same colour as the app icon. -->
+    <path
+        android:fillColor="#1F6F4A"
+        android:pathData="M13.5,0H34.5A13.5,13.5 0 0 1 48,13.5V34.5A13.5,13.5 0 0 1 34.5,48H13.5A13.5,13.5 0 0 1 0,34.5V13.5A13.5,13.5 0 0 1 13.5,0Z" />
+    <!-- White speech bubble with a T cut out of it. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M15,11H33A5,5 0 0 1 38,16V27A5,5 0 0 1 33,32H24L17,38V32H15A5,5 0 0 1 10,27V16A5,5 0 0 1 15,11ZM17,16.5H31V20.5H26V27.5H22V20.5H17Z" />
+</vector>
