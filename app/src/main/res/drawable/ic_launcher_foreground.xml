@@ -4,7 +4,9 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Speech bubble with a T cut out of it. Sits inside the 66dp safe zone. -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M34,38h40a4,4 0 0 1 4,4v20a4,4 0 0 1 -4,4H52l-10,9v-9h-8a4,4 0 0 1 -4,-4V42a4,4 0 0 1 4,-4z" />
+        android:fillType="evenOdd"
+        android:pathData="M40.5,34.5H67.5A7.5,7.5 0 0 1 75,42V58.5A7.5,7.5 0 0 1 67.5,66H54L43.5,75V66H40.5A7.5,7.5 0 0 1 33,58.5V42A7.5,7.5 0 0 1 40.5,34.5ZM43.5,42.75H64.5V48.75H57V59.25H51V48.75H43.5Z" />
 </vector>
