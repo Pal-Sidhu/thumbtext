@@ -35,6 +35,13 @@ class AppSettings(context: Context) {
             prefs.edit().putBoolean(KEY_ENABLED, value).apply()
         }
 
+    /** True when the person picked the dark look. The default is the light look. */
+    var darkMode: Boolean
+        get() = prefs.getBoolean(KEY_DARK, false)
+        set(value) {
+            prefs.edit().putBoolean(KEY_DARK, value).apply()
+        }
+
     /** Time (seconds) of the last event seen from ntfy, used to catch up after a dropped connection. */
     var lastEventTime: Long
         get() = prefs.getLong(KEY_LAST_EVENT, 0L)
@@ -67,5 +74,6 @@ class AppSettings(context: Context) {
         const val KEY_ENABLED = "enabled"
         const val KEY_LAST_EVENT = "last_event_time"
         const val KEY_STATUS = "status"
+        const val KEY_DARK = "dark_mode"
     }
 }
