@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#1F6F4A</color>
+
+    <!-- Light theme -->
+    <color name="tt_paper">#F5F4F0</color>
+    <color name="tt_white">#FFFFFF</color>
+    <color name="tt_ink">#111110</color>
+    <color name="tt_muted">#5C5B55</color>
+    <color name="tt_line">#DDDBD4</color>
+    <color name="tt_line_strong">#C9C7C0</color>
+    <color name="tt_accent">#1F6F4A</color>
+
+    <!-- Dark theme -->
+    <color name="tt_dark_card">#1C1C1B</color>
+    <color name="tt_dark_muted">#A3A19A</color>
+    <color name="tt_dark_line">#2E2E2B</color>
+    <color name="tt_dark_line_strong">#4A4944</color>
+    <color name="tt_dark_accent">#3DBE86</color>
 </resources>
