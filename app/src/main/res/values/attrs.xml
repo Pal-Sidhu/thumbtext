@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colour slots. Each theme (light and dark) fills them in, so the layout never names a colour. -->
+    <attr name="ttBackground" format="color" />
+    <attr name="ttCard" format="color" />
+    <attr name="ttInk" format="color" />
+    <attr name="ttMuted" format="color" />
+    <attr name="ttLine" format="color" />
+    <attr name="ttLineStrong" format="color" />
+    <attr name="ttAccent" format="color" />
+    <attr name="ttBtnFill" format="color" />
+    <attr name="ttBtnText" format="color" />
+</resources>
