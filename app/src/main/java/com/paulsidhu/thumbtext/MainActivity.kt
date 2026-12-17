@@ -16,6 +16,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Switch
@@ -33,6 +34,8 @@ class MainActivity : Activity() {
     private var ignoreSwitchChange = false
 
     private lateinit var statusText: TextView
+    private lateinit var statusDot: View
+    private lateinit var darkSwitch: Switch
     private lateinit var listenSwitch: Switch
     private lateinit var serverInput: EditText
     private lateinit var topicInput: EditText
@@ -50,11 +53,15 @@ class MainActivity : Activity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // The look (light or dark) must be chosen before the screen is built.
+        settings = AppSettings(this)
+        setTheme(if (settings.darkMode) R.style.Theme_Thumbtext_Dark else R.style.Theme_Thumbtext_Light)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        settings = AppSettings(this)
 
         statusText = findViewById(R.id.statusText)
+        statusDot = findViewById(R.id.statusDot)
+        darkSwitch = findViewById(R.id.darkSwitch)
         listenSwitch = findViewById(R.id.listenSwitch)
         serverInput = findViewById(R.id.serverInput)
         topicInput = findViewById(R.id.topicInput)
@@ -68,6 +75,13 @@ class MainActivity : Activity() {
         topicInput.setText(settings.topic)
         tokenInput.setText(settings.token)
 
+        darkSwitch.isChecked = settings.darkMode
+        darkSwitch.setOnCheckedChangeListener { _, checked ->
+            if (checked != settings.darkMode) {
+                settings.darkMode = checked
+                recreate()
+            }
+        }
         listenSwitch.setOnCheckedChangeListener { _, checked ->
             if (!ignoreSwitchChange) onListenToggled(checked)
         }
@@ -211,6 +225,7 @@ class MainActivity : Activity() {
             else -> settings.status
         }
         statusText.text = getString(R.string.status_prefix, line)
+        statusDot.isSelected = settings.enabled
         setSwitch(settings.enabled)
 
         permissionStatus.setText(if (hasSmsPermission()) R.string.permission_ok else R.string.permission_missing)
