@@ -1,8 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Plain platform theme, no AndroidX or Material library needed. -->
-    <style name="Theme.App" parent="android:Theme.Material.Light">
+    <!-- Plain platform themes, no AndroidX or Material library needed.
+         The app picks one in MainActivity.onCreate from the "Dark" switch. -->
+    <style name="Theme.Thumbtext.Light" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/tt_paper</item>
+        <item name="android:statusBarColor">@color/tt_paper</item>
+        <item name="android:navigationBarColor">@color/tt_paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">@color/tt_accent</item>
+        <item name="android:colorControlActivated">@color/tt_accent</item>
+
+        <item name="ttBackground">@color/tt_paper</item>
+        <item name="ttCard">@color/tt_white</item>
+        <item name="ttInk">@color/tt_ink</item>
+        <item name="ttMuted">@color/tt_muted</item>
+        <item name="ttLine">@color/tt_line</item>
+        <item name="ttLineStrong">@color/tt_line_strong</item>
+        <item name="ttAccent">@color/tt_accent</item>
+        <item name="ttBtnFill">@color/tt_ink</item>
+        <item name="ttBtnText">@color/tt_paper</item>
+    </style>
+
+    <style name="Theme.Thumbtext.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/tt_ink</item>
+        <item name="android:statusBarColor">@color/tt_ink</item>
+        <item name="android:navigationBarColor">@color/tt_ink</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorAccent">@color/tt_dark_accent</item>
+        <item name="android:colorControlActivated">@color/tt_dark_accent</item>
+
+        <item name="ttBackground">@color/tt_ink</item>
+        <item name="ttCard">@color/tt_dark_card</item>
+        <item name="ttInk">@color/tt_paper</item>
+        <item name="ttMuted">@color/tt_dark_muted</item>
+        <item name="ttLine">@color/tt_dark_line</item>
+        <item name="ttLineStrong">@color/tt_dark_line_strong</item>
+        <item name="ttAccent">@color/tt_dark_accent</item>
+        <item name="ttBtnFill">@color/tt_paper</item>
+        <item name="ttBtnText">@color/tt_ink</item>
     </style>
 </resources>
